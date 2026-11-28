@@ -27,8 +27,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
-brentDaily_path = '/content/drive/MyDrive/KyleJonesCurrent/BinomialPricingModel-Oil/BrentDaily.csv'
-RDS_A_path = '/content/drive/MyDrive/KyleJonesCurrent/BinomialPricingModel-Oil/RDS-A.csv'
+brentDaily_path = 'data/BrentDaily.csv'
+RDS_A_path = 'data/RDS-A.csv'
 dailyBrent = pd.read_csv(brentDaily_path)
 dailyBrent['BrentClose']= dailyBrent[' value']
 ShellShares = pd.read_csv(RDS_A_path)
@@ -88,7 +88,7 @@ print ('Linear Regression Equation = ',str(Regression2016[0]),'* Brent Close + '
 Let's move on to using the Binomial Option Pricing Model to calculate the value of a European Call Option on RDS.A (Shell's stock symbol). This model assumes that the stock price can either increase or decrease by a certain amount in a given time period. By factoring in the predicted oil prices and using the volatility from the historical crisis periods, we can estimate the value of the option.
 
 ``` 
-interest_rate_path = '/content/drive/MyDrive/KyleJonesCurrent/BinomialPricingModel-Oil/InterestRates.xlsx'
+interest_rate_path = 'data/InterestRates.xlsx'
 BrentPrices=pd.read_excel(interest_rate_path, sheet_name='BrentOilPrices', index_col=0)
 Comparisson[['BrentClose','ShellClose']].plot(title='Change in Brent and Shell Price Over Time', rot=90)
 BrentPrices.loc['2009–06–30':'2008–06–30'].plot(title = 'Change in Brent During Great Recession')
@@ -244,7 +244,7 @@ First is the Balance Sheet, we need to transpose it so that the index is the dat
 We should also clean up the column, and the data types to make them integers and not strings.
 
 ```python
-RDSQuarterlyBSpath = '/content/drive/MyDrive/KyleJonesCurrent/BinomialPricingModel-Oil/RDS-Quarterly-BS.csv'
+RDSQuarterlyBSpath = 'data/RDS-Quarterly-BS.csv'
 BS = pd.read_csv(RDSQuarterlyBSpath, index_col =0, parse_dates=[0]).transpose()
 # This drops the duplicates (exact match)
 BS = BS.loc[:,~BS.columns.duplicated()]
@@ -271,7 +271,7 @@ BS.plot(use_index = True, y = ['TotalAssets','StockholdersEquity','TotalLiabilit
 This code prints the column names of the DataFrame \`BS\` using the \`print(BS.columns.values.tolist())\` statement. There is a commented line that appears to calculate and print the sum of the 'LongTermDebt' column in \`BS\`. However, since it is commented out, it won't be executed. The code generates a line plot using the \`BS.plot()\` function for the 'TotalAssets', 'StockholdersEquity', and 'TotalLiabilitiesNetMinorityInterest' columns. The plot uses the DataFrame index as the x-axis and rotates the x-axis labels by 90 degrees.
 
 ``` 
-RDSQuarterlyCFpath = '/content/drive/MyDrive/KyleJonesCurrent/BinomialPricingModel-Oil/RDS-Quarterly-CF.csv'
+RDSQuarterlyCFpath = 'data/RDS-Quarterly-CF.csv'
 # Now do the same for Cash Flows and Income Statements
 CF = pd.read_csv(RDSQuarterlyCFpath, index_col = 0).T
 # Remove the extraneous 'trailing twelve month' data since we're operating by quarter
@@ -287,7 +287,7 @@ CF.head()
 4.  [The first few rows of the processed DataFrame \`CF\` are displayed using \`CF.head()\`.]
 
 ``` 
-RDSQuarterlyISpath = '/content/drive/MyDrive/KyleJonesCurrent/BinomialPricingModel-Oil/RDS-Quarterly-IS.csv'
+RDSQuarterlyISpath = 'data/RDS-Quarterly-IS.csv'
 IS = pd.read_csv(RDSQuarterlyISpath, index_col = 0, parse_dates = ["name"]).T
 # Remove the extraneous 'trailing twelve month' data since we're operating by quarter
 IS = IS.drop('ttm')
@@ -350,7 +350,7 @@ In the next line, a new column named 'ECBInterestRate' is created in the 'BS' da
 The line \`BS.reindex(index=BS.index\[::-1\])\[\['EffectiveInterestRates'\]\]\[-19:\].plot(rot=90, title='Effective Interest Rate over Time')\` plots a graph representing the trend of the 'EffectiveInterestRates' column over time. It uses the last 19 rows of the dataset and rotates the x-axis labels by 90 degrees. The title of the plot is set as 'Effective Interest Rate over Time'.
 
 ``` 
-interest_rate_path = '/content/drive/MyDrive/KyleJonesCurrent/BinomialPricingModel-Oil/InterestRates.xlsx'
+interest_rate_path = 'data/InterestRates.xlsx'
 InterestRates = pd.read_excel(interest_rate_path)
 BS['ECBInterestRate'] = InterestRates['ECB'].values*100
 BS['FedFundsRate'] = InterestRates['FED'].values[::-1]
@@ -588,9 +588,7 @@ We managed to get down the current value of future cash flows down to one number
 
 ### Questions and Answers to reflect upon
 ```python
-from google.colab import drive
-drive.mount('/content/drive')
-RDS_A_path = '/content/drive/MyDrive/KyleJonesCurrent/BinomialPricingModel-Oil/RDS-A.csv'
+RDS_A_path = 'data/RDS-A.csv'
 import pandas as pd
 df = pd.read_csv(RDS_A_path)
 df.head()
@@ -623,7 +621,7 @@ round(max_min_difference, 2)
 4\. What was RDS.A's correlation coefficient with Brent Crude Oil between the dates 05/20/2016--08/12/2019 inclusive, excluding null values, rounded to three decimal places?
 
 ``` 
-BrentDaily_path = '/content/drive/MyDrive/KyleJonesCurrent/BinomialPricingModel-Oil/BrentDaily.csv'
+BrentDaily_path = 'data/BrentDaily.csv'
 # We need to bring in the second dataset ("BrentDaily.csv") and merge it with the RDS.A Dataset
 
 brent = pd.read_csv(BrentDaily_path)
